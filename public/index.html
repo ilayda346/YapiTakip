@@ -1,0 +1,305 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YapıTakip | 3D Apartman Tasarım Stüdyosu</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"
+        }
+    }
+    </script>
+</head>
+
+<body>
+
+    <!-- AÇILIŞ SAHNESİ -->
+    <section id="intro" class="intro">
+
+        <div class="intro-content">
+            <div class="brand">YAPI<span>TAKİP</span></div>
+
+            <p class="intro-label">3D YAPI TASARIM VE YÖNETİM SİSTEMİ</p>
+
+            <h1>
+                Bir yapı hayal et.<br>
+                <span>Birlikte inşa edelim.</span>
+            </h1>
+
+            <p class="intro-description">
+                Boş bir arsadan başlayarak kendi apartmanını oluştur.
+                Katları ve odaları ekle, düzenle ve yönet.
+            </p>
+
+            <button id="startButton" class="start-button">
+                İNŞAATA BAŞLA <span>→</span>
+            </button>
+
+            <div class="intro-footer">
+                <span>PRISMA ORM</span>
+                <span>POSTGRESQL</span>
+                <span>THREE.JS</span>
+            </div>
+        </div>
+
+        <div class="curtain curtain-left"></div>
+        <div class="curtain curtain-right"></div>
+
+        <div class="intro-number">01 / BUILD YOUR FUTURE</div>
+    </section>
+
+
+    <!-- ANA TASARIM EKRANI -->
+    <main id="studio" class="studio hidden">
+
+        <header class="topbar">
+
+            <div class="brand">YAPI<span>TAKİP</span></div>
+
+            <div class="project-name">
+                <span class="status-dot"></span>
+                APARTMAN TASARIM STÜDYOSU
+            </div>
+
+            <div class="topbar-right">
+                <span>3D TASARIM MODU</span>
+            </div>
+
+        </header>
+
+
+        <section class="workspace">
+
+            <!-- SOL PANEL: İŞLEMLER -->
+            <aside class="control-panel">
+
+                <p class="panel-label">PROJE YÖNETİMİ</p>
+                <h2>İnşaat Kontrolü</h2>
+
+                <div class="project-info">
+                    <span>PROJE</span>
+                    <strong>Yeni Apartman</strong>
+                    <small>Henüz inşa edilmedi</small>
+                </div>
+
+
+                <div class="control-section">
+
+                    <h3>YAPI İŞLEMLERİ</h3>
+
+                    <!-- KAT EKLE -->
+                    <button id="addFloorButton" class="action-button create">
+                        <span>＋</span>
+                        Kat Ekle
+                        <small>CREATE</small>
+                    </button>
+
+                    <!-- KAT SİL -->
+                    <button id="deleteFloorButton" class="action-button delete">
+                        <span>−</span>
+                        Kat Sil
+                        <small>DELETE</small>
+                    </button>
+
+                    <!-- ODA EKLE -->
+                    <button id="addRoomButton" class="action-button">
+                        <span>＋</span>
+                        Oda Ekle
+                        <small>CREATE</small>
+                    </button>
+
+                    <!-- ODA GÜNCELLE -->
+                    <button id="updateRoomButton" class="action-button">
+                        <span>↻</span>
+                        Oda Düzenle
+                        <small>UPDATE</small>
+                    </button>
+
+                    <!-- ODA SİL -->
+                    <button id="deleteRoomButton" class="action-button delete">
+                        <span>−</span>
+                        Oda Sil
+                        <small>DELETE</small>
+                    </button>
+
+                </div>
+
+
+                <!-- YAPI İSTATİSTİKLERİ -->
+                <div class="building-stats">
+
+                    <h3>YAPI BİLGİLERİ</h3>
+
+                    <div>
+                        <span>Kat sayısı</span>
+                        <strong id="floorCount">0</strong>
+                    </div>
+
+                    <div>
+                        <span>Oda sayısı</span>
+                        <strong id="roomCount">0</strong>
+                    </div>
+
+                </div>
+
+            </aside>
+
+
+            <!-- ORTA PANEL: 3D APARTMAN -->
+            <section class="building-area">
+
+                <div class="area-heading">
+
+                    <div>
+                        <p class="panel-label">CANLI 3D GÖRÜNÜM</p>
+                        <h2>İnşaat Alanı</h2>
+                    </div>
+
+                    <span class="live-label">● CANLI MODEL</span>
+
+                </div>
+
+
+                <div id="buildingCanvas" class="building-canvas">
+
+                    <div id="emptyMessage" class="empty-message">
+
+                        <div class="empty-icon">⌂</div>
+
+                        <h2>Henüz bir yapı yok</h2>
+
+                        <p>İlk katı ekleyerek inşaatına başla.</p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="model-footer">
+                    <span>FAREYLE SÜRÜKLE: MODELİ DÖNDÜR</span>
+                    <span>SCROLL: YAKINLAŞTIR / UZAKLAŞTIR</span>
+                </div>
+
+            </section>
+
+
+            <!-- SAĞ PANEL: KOD VE VERİTABANI -->
+            <aside class="code-panel">
+
+                <p class="panel-label">ARKA PLANDA NELER OLUYOR?</p>
+
+                <h2>İşlem Merkezi</h2>
+
+
+                <!-- İŞLEM AKIŞI -->
+                <div class="process-flow">
+
+                    <div class="process-item active">
+                        <span>01</span>
+
+                        <div>
+                            <strong>Arayüz</strong>
+                            <small>HTML / JavaScript</small>
+                        </div>
+                    </div>
+
+
+                    <div class="process-item">
+                        <span>02</span>
+
+                        <div>
+                            <strong>Sunucu</strong>
+                            <small>Express API</small>
+                        </div>
+                    </div>
+
+
+                    <div class="process-item">
+                        <span>03</span>
+
+                        <div>
+                            <strong>Veri Katmanı</strong>
+                            <small>Prisma ORM</small>
+                        </div>
+                    </div>
+
+
+                    <div class="process-item">
+                        <span>04</span>
+
+                        <div>
+                            <strong>Veritabanı</strong>
+                            <small>PostgreSQL</small>
+                        </div>
+                    </div>
+
+                </div>
+
+
+                <!-- KOD GÖSTERİM ALANI -->
+                <div class="code-display">
+
+                    <div class="code-heading">
+
+                        <span id="codeTitle">İŞLEM KODU</span>
+
+                        <span id="codeType">BEKLENİYOR</span>
+
+                    </div>
+
+                    <pre id="codeContent"><code>// Bir işlem seçtiğinizde
+// ilgili kod burada görünecek.</code></pre>
+
+                </div>
+
+
+                <!-- VERİTABANI DURUMU -->
+                <div class="database-status">
+
+                    <span class="status-dot"></span>
+
+                    <div>
+                        <strong>PostgreSQL</strong>
+                        <small>Veritabanı bağlantısı</small>
+                    </div>
+
+                    <span id="dbStatus">BEKLENİYOR</span>
+
+                </div>
+
+
+                <!-- İŞLEM AÇIKLAMASI -->
+                <div id="operationMessage" class="operation-message">
+                    İşlemler burada açıklanacak.
+                </div>
+
+            </aside>
+
+        </section>
+
+
+        <!-- ALT BİLGİ -->
+        <footer class="bottom-bar">
+
+            <span>YAPI TAKİP © 2026</span>
+
+            <span>PRISMA ORM İLE CRUD UYGULAMASI</span>
+
+            <span>3D BUILDING SIMULATOR</span>
+
+        </footer>
+
+    </main>
+
+
+    <!-- JAVASCRIPT -->
+    <script type="module" src="app.js"></script>
+
+</body>
+</html>

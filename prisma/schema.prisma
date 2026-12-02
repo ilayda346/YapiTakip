@@ -1,0 +1,40 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Malzeme {
+  id        Int      @id @default(autoincrement())
+  ad        String
+  miktar    Int
+  birim     String
+  kat       Int
+  durum     String   @default("Bekliyor")
+  createdAt DateTime @default(now())
+}
+
+model Kat {
+  id        Int      @id @default(autoincrement())
+  katNo     Int      @unique
+  odalar    Oda[]
+  createdAt DateTime @default(now())
+}
+
+model Oda {
+  id        Int      @id @default(autoincrement())
+  ad        String
+  tur       String   @default("Boş Oda")
+  katId     Int
+  kat       Kat      @relation(fields: [katId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+}
